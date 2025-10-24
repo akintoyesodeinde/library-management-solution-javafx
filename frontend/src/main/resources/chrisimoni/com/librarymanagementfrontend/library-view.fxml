@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.cell.PropertyValueFactory?>
+<?import javafx.scene.control.DatePicker?>
+
+<VBox spacing="15" alignment="TOP_CENTER"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="chrisimoni.com.librarymanagementfrontend.controller.LibraryController"
+      styleClass="root"> <!-- Apply root style from CSS -->
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20" />
+    </padding>
+
+    <Label text="Library Book Management" styleClass="app-title" />
+
+    <!-- Search/Filter/Refresh Bar -->
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="header-box">
+        <TextField fx:id="searchField" promptText="Search by Title, Author, or ISBN" styleClass="search-field" HBox.hgrow="ALWAYS" />
+
+        <!-- NEW: Filter button to explicitly trigger search -->
+        <Button text="Filter" onAction="#handleFilterBooks" styleClass="filter-button" />
+
+        <!-- Updated: Refresh All button -->
+        <Button text="Refresh All" onAction="#handleRefresh" styleClass="refresh-button" />
+
+        <!-- Clear Form button -->
+        <Button text="Clear Form" onAction="#clearForm" styleClass="clear-button" />
+    </HBox>
+
+    <TableView fx:id="bookTable" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="idColumn" text="ID" prefWidth="50">
+                <cellValueFactory><PropertyValueFactory property="id" /></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="titleColumn" text="Title" prefWidth="250">
+                <cellValueFactory><PropertyValueFactory property="title" /></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="authorColumn" text="Author" prefWidth="180">
+                <cellValueFactory><PropertyValueFactory property="author" /></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="isbnColumn" text="ISBN" prefWidth="150">
+                <cellValueFactory><PropertyValueFactory property="isbn" /></cellValueFactory>
+            </TableColumn>
+            <TableColumn fx:id="publishedDateColumn" text="Published Date" prefWidth="150">
+                <cellValueFactory><PropertyValueFactory property="publishedDate" /></cellValueFactory>
+            </TableColumn>
+        </columns>
+    </TableView>
+
+    <!-- Book Details Form -->
+    <VBox spacing="10" styleClass="form-container">
+        <Label text="Book Details" styleClass="form-title" />
+        <HBox spacing="10">
+            <TextField fx:id="idField" promptText="ID (Auto-filled)" editable="false" visible="false" styleClass="text-field, read-only-field" />
+            <TextField fx:id="titleField" promptText="Title" styleClass="text-field" HBox.hgrow="ALWAYS" />
+            <TextField fx:id="authorField" promptText="Author" styleClass="text-field" HBox.hgrow="ALWAYS" />
+        </HBox>
+        <HBox spacing="10">
+            <TextField fx:id="isbnField" promptText="ISBN" styleClass="text-field" HBox.hgrow="ALWAYS" />
+            <DatePicker fx:id="publishedDateField" promptText="Published Date" styleClass="date-picker" HBox.hgrow="ALWAYS" editable="false" />
+        </HBox>
+
+        <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 10 0 0 0;">
+            <Button text="Add New Book" onAction="#handleAddBook" styleClass="button, add-button" />
+            <Button text="Update Selected" onAction="#handleUpdateBook" styleClass="button, update-button" />
+            <Button text="Delete Selected" onAction="#handleDeleteBook" styleClass="button, delete-button" />
+        </HBox>
+    </VBox>
+
+</VBox>

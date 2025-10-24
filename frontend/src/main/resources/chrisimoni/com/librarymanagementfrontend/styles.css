@@ -1,0 +1,195 @@
+/* --- Base Container & Background --- */
+.root {
+    -fx-font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    -fx-font-size: 14pt;
+}
+
+.background {
+    -fx-background-color: #ECEFF1; /* Light gray background */
+    -fx-padding: 20px;
+}
+
+/* --- Header and Title --- */
+
+.header-box {
+    -fx-padding: 15px 20px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0.0, 0, 4);
+    -fx-spacing: 15px;
+    -fx-alignment: CENTER_LEFT;
+    /* -fx-margin: 0 0 15px 0; - margin property is not standard in VBox/HBox CSS */
+}
+
+.app-title {
+    -fx-font-size: 24pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #303F9F; /* Deep Indigo */
+}
+
+/* --- Search Field --- */
+
+.search-field {
+    -fx-pref-width: 250px;
+    -fx-padding: 8px 15px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-background-color: #F5F5F5;
+    -fx-border-color: #CFD8DC;
+    -fx-border-width: 1px;
+    -fx-prompt-text-fill: #90A4AE;
+}
+
+.search-field:focused {
+    -fx-border-color: #8BC34A; /* Bright Green accent */
+    -fx-background-color: #FFFFFF;
+}
+
+
+/* --- Table View --- */
+
+.table-container {
+    -fx-padding: 15px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0.0, 0, 4);
+    /* -fx-margin: 0 15px 0 0; - margin property is not standard in VBox/HBox CSS */
+}
+
+.table-view {
+    -fx-base: #FFFFFF;
+    -fx-control-inner-background: #FFFFFF;
+    -fx-background-color: transparent;
+    -fx-border-color: #ECEFF1;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #3F51B5; /* Indigo Header */
+    -fx-background-radius: 8px 8px 0 0;
+}
+
+/* FIX: Added subtle shadow for better header text visibility against the dark background */
+.table-view .column-header .label {
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+    -fx-font-size: 10pt;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 1, 0.0, 0, 1); /* Subtle shadow for contrast */
+}
+
+.table-row-cell {
+    -fx-cell-size: 35px;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #F5F5F5; /* Light stripe */
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #C5CAE9; /* Light Indigo selection */
+    -fx-text-fill: #1A237E;
+    -fx-font-weight: bold;
+}
+
+
+/* --- Form Container --- */
+
+.form-container {
+    -fx-padding: 20px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-radius: 12px;
+    -fx-background-radius: 12px;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.1), 10, 0.0, 0, 4);
+}
+
+.form-title {
+    -fx-font-size: 18pt;
+    -fx-font-weight: bold;
+    -fx-text-fill: #303F9F;
+    -fx-alignment: center;
+}
+
+/* --- Form Fields --- */
+
+.text-field, .date-picker {
+    -fx-padding: 8px 10px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #B0BEC5;
+    -fx-border-width: 1px;
+}
+
+.text-field:focused, .date-picker:focused {
+    -fx-border-color: #8BC34A; /* Bright Green */
+    -fx-border-width: 2px;
+}
+
+.read-only-field {
+    -fx-background-color: #CFD8DC; /* Light gray for read-only ID */
+    -fx-text-fill: #546E7A;
+    -fx-font-style: italic;
+    -fx-opacity: 0.8;
+}
+
+/* --- Buttons (Base Style) --- */
+
+.button {
+    -fx-background-color: #90A4AE; /* Default Gray */
+    -fx-text-fill: white;
+    -fx-padding: 10px 15px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 5, 0.0, 0, 2);
+    -fx-transition: all 0.2s ease-in-out;
+}
+
+.button:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 8, 0.0, 0, 3);
+    -fx-scale-y: 1.05;
+}
+
+/* Specific Button Colors */
+
+.add-button {
+    -fx-background-color: #4CAF50; /* Green */
+}
+
+.update-button {
+    -fx-background-color: #2196F3; /* Blue */
+}
+
+.delete-button {
+    -fx-background-color: #F44336; /* Red */
+}
+
+.refresh-button {
+    -fx-background-color: #FFC107; /* Amber */
+    -fx-text-fill: #333333;
+}
+
+.clear-button {
+    -fx-background-color: #7986CB; /* Light Indigo */
+}
+
+/* NEW: Style for the dedicated filter button */
+.filter-button {
+    -fx-background-color: #2196F3; /* Blue - same as update-button for consistency */
+    -fx-text-fill: white;
+    -fx-padding: 10px 15px;
+    -fx-border-radius: 6px;
+    -fx-background-radius: 6px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.1), 5, 0.0, 0, 2);
+}
+
+.filter-button:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0, 0, 0, 0.2), 8, 0.0, 0, 3);
+    -fx-scale-y: 1.05;
+}
